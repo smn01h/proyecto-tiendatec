@@ -1,0 +1,233 @@
+/* 
+   VARIABLES
+   */
+:root {
+    --color-primario: #1e293b;
+    --color-acento: #2563eb;
+    --color-fondo: #f8fafc;
+    --color-superficie: #ffffff;
+    --color-texto: #0f172a;
+    --color-texto-secundario: #475569;
+    --color-borde: #cbd5e1;
+
+    --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --espacio-base: 1rem;
+    --espacio-xs: calc(var(--espacio-base) * 0.5);
+    --espacio-sm: calc(var(--espacio-base) * 0.75);
+    --espacio-md: var(--espacio-base);
+    --espacio-lg: calc(var(--espacio-base) * 1.5);
+    --espacio-xl: calc(var(--espacio-base) * 2);
+
+    --tam-titulo: 2rem;
+    --tam-subtitulo: 1.5rem;
+    --tam-item: 1.125rem;
+    --tam-precio: 1.25rem;
+    --tam-secundario: 0.875rem;
+    --interlineado-lectura: 1.5;
+}
+
+/* 
+   RESET MINIMO
+    */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-base);
+    line-height: var(--interlineado-lectura);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 
+   TIPOGRAFIA GENERAL
+ */
+h1 {
+    font-size: var(--tam-titulo);
+    line-height: 1.25;
+    margin: 0 0 var(--espacio-sm);
+}
+
+h2 {
+    font-size: var(--tam-subtitulo);
+    line-height: 1.3;
+    margin: 0 0 var(--espacio-sm);
+}
+
+p {
+    font-size: var(--tam-secundario);
+    line-height: var(--interlineado-lectura);
+    margin: 0 0 var(--espacio-md);
+}
+
+/* 
+   COMPONENTES
+    */
+/* Encabezado y navegacion (Ronda 2: selectores de tipo, clase, descendiente y pseudo-clase) */
+header {
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    padding: var(--espacio-md) var(--espacio-lg);
+}
+
+.barra-navegacion {
+    display: flex;
+    gap: var(--espacio-md);
+    flex-wrap: wrap;
+}
+
+.barra-navegacion a {
+    color: var(--color-superficie);
+    text-decoration: none;
+    padding: var(--espacio-xs) var(--espacio-sm);
+    border-radius: 4px;
+}
+
+.barra-navegacion a:hover {
+    background-color: var(--color-acento);
+}
+
+.barra-navegacion a:first-child {
+    font-weight: 700;
+}
+
+/* Contenedor de listado y tarjeta de producto (Ronda 3: modelo de caja) */
+.catalogo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-md);
+    padding: var(--espacio-lg);
+}
+
+.tarjeta-producto {
+    width: 280px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    padding: var(--espacio-md);
+    margin: var(--espacio-xs);
+    border-radius: 8px;
+}
+
+.tarjeta-producto__media {
+    height: 160px;
+    background-color: var(--color-fondo);
+    margin-bottom: var(--espacio-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-texto-secundario);
+}
+
+.tarjeta-producto__titulo {
+    font-size: var(--tam-item);
+    font-weight: 700;
+    margin: 0 0 var(--espacio-xs);
+}
+
+.tarjeta-producto__precio {
+    font-size: var(--tam-precio);
+    font-weight: 700;
+    color: var(--color-acento);
+    margin: 0 0 var(--espacio-xs);
+}
+
+.tarjeta-producto__etiqueta {
+    display: inline-block;
+    font-size: var(--tam-secundario);
+    color: var(--color-texto-secundario);
+    background-color: var(--color-fondo);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Ficha de detalle de producto */
+.detalle-producto {
+    max-width: 720px;
+    margin: var(--espacio-lg) auto;
+    padding: var(--espacio-lg);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.detalle-producto__precio {
+    font-size: var(--tam-precio);
+    font-weight: 700;
+    color: var(--color-acento);
+}
+
+.detalle-producto__descripcion {
+    font-size: 1rem;
+    line-height: var(--interlineado-lectura);
+}
+
+footer {
+    text-align: center;
+    padding: var(--espacio-lg);
+    color: var(--color-texto-secundario);
+}
+
+/*
+   utilidades
+   */
+.texto-secundario {
+    color: var(--color-texto-secundario);
+    font-size: var(--tam-secundario);
+    line-height: var(--interlineado-lectura);
+}
+
+.sin-margen {
+    margin: 0;
+}
+
+/* 
+   ANALISIS POR RONDA
+   */
+/*
+   Ronda 1 — Analisis de variables:
+   Si repitiera los valores hexadecimales de color en cada regla en vez de usar
+   variables CSS en :root, cambiar un color de marca implicaria buscar y editar
+   decenas de lineas manualmente, aumentando el riesgo de dejar tonos distintos
+   o cometer errores tipograficos que rompan la consistencia visual.
+
+   Ronda 2 — Analisis de especificidad (clase vs. id):
+   Un selector de clase (.barra-navegacion) tiene menor especificidad que un
+   selector de id (#barra-navegacion), pero es reutilizable en varios elementos.
+   Usar ids para estilos sube mucho la especificidad y obliga a escribir reglas
+   mas complejas o usar !important para sobrescribirlas despues, haciendo el CSS
+   mas rigido y dificil de mantener.
+
+   Ronda 3 — Analisis del modelo de caja (content-box vs. border-box):
+   Con content-box (el valor por defecto), el ancho o alto declarado solo mide
+   el contenido; el padding y el borde se suman por fuera, haciendo que una caja
+   de 280px crezca mas de lo esperado y pueda desbordar o romper filas. Con
+   box-sizing: border-box, el padding y el borde quedan incluidos dentro del
+   ancho y alto total definido, manteniendo las dimensiones previsibles al
+   ajustar el espaciado interno o el margen entre tarjetas.
+
+   Ronda 4 — Analisis de tipografia en rem y accesibilidad:
+   La unidad rem se calcula respecto al tamano de fuente raiz (html), que refleja
+   la configuracion del usuario en el navegador. Si el usuario aumenta el tamano
+   de fuente por accesibilidad o comodidad visual, las medidas en rem escalan de
+   forma proporcional, a diferencia de valores fijos en px que ignoran esa
+   preferencia.
+
+   Cierre — Semilla de componentes construidos (base para U2S05 y U2S06):
+   - Encabezado y barra de navegacion (.barra-navegacion)
+   - Contenedor de catalogo (.catalogo-grid)
+   - Tarjeta de producto (.tarjeta-producto, titulo, precio, etiqueta, media)
+   - Ficha de detalle de producto (.detalle-producto)
+   - Clases utilitarias base (.texto-secundario, .sin-margen)
+*/
